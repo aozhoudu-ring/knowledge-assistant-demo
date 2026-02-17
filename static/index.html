@@ -4,12 +4,46 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>企业研发知识助手 Demo</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; }
+    textarea { width: 100%; height: 90px; }
+    pre { background: #f6f6f6; padding: 12px; overflow: auto; }
+    .row { margin: 12px 0; }
+  </style>
 </head>
 <body>
   <h2>企业研发知识助手 Demo</h2>
-  <p>Step 0 skeleton ok.</p>
-  <ul>
-    <li><a href="/healthz" target="_blank">/healthz</a></li>
-  </ul>
+  <div class="row">
+    <label>问题：</label>
+    <textarea id="q">什么是 Agent + RAG？为什么必须先检索再回答？</textarea>
+  </div>
+  <div class="row">
+    <label>category：</label>
+    <select id="cat">
+      <option value="all" selected>all</option>
+      <option value="架构设计">架构设计</option>
+    </select>
+    <button id="ask">提问</button>
+  </div>
+  <div class="row">
+    <div><a href="/healthz" target="_blank">/healthz</a> | <a href="/db/healthz" target="_blank">/db/healthz</a></div>
+  </div>
+  <pre id="out"></pre>
+
+<script>
+const out = document.getElementById("out");
+document.getElementById("ask").onclick = async () => {
+  out.textContent = "loading...";
+  const query = document.getElementById("q").value;
+  const category = document.getElementById("cat").value;
+  const r = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({query, category})
+  });
+  const j = await r.json();
+  out.textContent = JSON.stringify(j, null, 2);
+};
+</script>
 </body>
 </html>

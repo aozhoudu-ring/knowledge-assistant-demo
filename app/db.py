@@ -9,7 +9,7 @@ _pool: ConnectionPool | None = None
 def get_pool() -> ConnectionPool:
     global _pool
     if _pool is None:
-        _pool = ConnectionPool(conninfo=settings.db_dsn, min_size=1, max_size=5, timeout=5)
+        _pool = ConnectionPool(conninfo=settings.db_dsn, min_size=1, max_size=5, timeout=5, open=True)
     return _pool
 
 def fetch_one(sql: str, params: dict) -> dict | None:

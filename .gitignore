@@ -12,3 +12,17 @@ volumes/
 
 # runtime
 .uvicorn.*
+
+# accidental build log tokens
+=
+[
+[internal]
+exporting
+extracting
+naming
+reading
+resolve
+resolving
+transferring
+unpacking
+sha256:*

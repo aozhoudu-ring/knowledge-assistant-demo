@@ -1,0 +1,7 @@
+.venv_demo/
+__pycache__/
+.pytest_cache/
+*.pyc
+volumes/
+.git/
+.uvicorn.*

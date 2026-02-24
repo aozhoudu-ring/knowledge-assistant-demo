@@ -1,0 +1,32 @@
+services:
+  api:
+    container_name: demo-api
+    build:
+      context: .
+    environment:
+      - DEMO_DB_DSN=postgresql://demo:demo_pwd@postgres:5432/demo_ka
+      - DEMO_MILVUS_HOST=milvus
+      - DEMO_MILVUS_PORT=19530
+      - DEMO_RETRIEVER_BACKEND=milvus
+      - DEMO_EMBEDDER=hash
+      # 模型缓存（可选，未来你切 bge 用；先放这里不影响）
+      - HF_HOME=/cache/hf
+      - HUGGINGFACE_HUB_CACHE=/cache/hf/hub
+      - TRANSFORMERS_CACHE=/cache/hf/transformers
+      - TORCH_HOME=/cache/torch
+      # 让容器里也绕过 localhost 代理（保险）
+      - NO_PROXY=127.0.0.1,localhost,postgres,milvus
+      - no_proxy=127.0.0.1,localhost,postgres,milvus
+    volumes:
+      # ✅ 建议把缓存放 D 盘（不存在也没事，你先 mkdir）
+      - /mnt/d/wsl_cache/hf:/cache/hf
+      - /mnt/d/wsl_cache/torch:/cache/torch
+      # 让容器能读到 raw 文档（入库脚本会用）
+      - ./data/raw:/app/data/raw:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy

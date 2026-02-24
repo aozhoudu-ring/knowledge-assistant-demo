@@ -1,3 +1,5 @@
+
+
 annotated-doc==0.0.4
 annotated-types==0.7.0
 anyio==4.12.1
@@ -12,7 +14,6 @@ httpx==0.28.1
 idna==3.11
 iniconfig==2.3.0
 packaging==26.0
-pip==22.0.2
 pluggy==1.6.0
 pydantic==2.12.5
 pydantic-core==2.41.5
@@ -21,7 +22,6 @@ pygments==2.19.2
 pytest==9.0.2
 python-dotenv==1.2.1
 pyyaml==6.0.3
-setuptools==59.6.0
 starlette==0.52.1
 tomli==2.4.0
 typing-extensions==4.15.0
@@ -30,3 +30,9 @@ uvicorn==0.41.0
 uvloop==0.22.1
 watchfiles==1.1.1
 websockets==16.0
+psycopg[binary,pool]
+pymilvus==2.6.1
+environs==9.5.0
+marshmallow==3.21.1
+protobuf<6
+setuptools>=70
